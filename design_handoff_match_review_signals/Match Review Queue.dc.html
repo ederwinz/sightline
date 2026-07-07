@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #FFFFFF; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+
+<div style="font-family: 'Inter', sans-serif; color: #16211B; background: #FFFFFF; min-height: 100vh;">
+  <div style="max-width: 1040px; margin: 0 auto; padding: 40px 32px 80px;">
+
+    <!-- Header -->
+    <header data-screen-label="Match Review Queue" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 8px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="width: 10px; height: 10px; border-radius: 3px; background: #177245;"></div>
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: #177245;">SIGHTLINE</span>
+          <span style="font-size: 13px; color: #5C6B62;">· Verde Bowl</span>
+        </div>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">Match review</h1>
+        <p style="margin: 0; font-size: 14px; color: #5C6B62;">Confirm or reject machine-suggested competitor matches. Last scrape {{ lastScrape }}.</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding-top: 6px;">
+        <div style="display: flex; align-items: center; gap: 6px; background: #EDF5F0; border-radius: 999px; padding: 8px 16px;">
+          <span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;">{{ pendingCount }}</span>
+          <span style="font-size: 13px; color: #5C6B62; line-height: 1;">Pending</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; border: 1px solid #E2EAE5; border-radius: 999px; padding: 8px 16px;">
+          <span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: #177245; line-height: 1;">{{ confirmedCount }}</span>
+          <span style="font-size: 13px; color: #5C6B62; line-height: 1;">Confirmed</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; border: 1px solid #E2EAE5; border-radius: 999px; padding: 8px 16px;">
+          <span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: #C0392B; line-height: 1;">{{ rejectedCount }}</span>
+          <span style="font-size: 13px; color: #5C6B62; line-height: 1;">Rejected</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sort bar -->
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 20px; border-bottom: 1px solid #E2EAE5; margin-bottom: 20px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6B62;">Sorted by</span>
+        <button onClick="{{ toggleSort }}" style="display: flex; align-items: center; gap: 6px; background: #EDF5F0; border: none; border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 13px; font-weight: 600; color: #16211B; cursor: pointer;" style-hover="background: #E2EFE8;">
+          Confidence · {{ sortLabel }}
+          <span style="font-size: 11px; color: #5C6B62;">⇅</span>
+        </button>
+        <span style="font-size: 13px; color: #5C6B62;">Low-confidence matches need your judgment most.</span>
+      </div>
+      <span style="font-size: 13px; color: #5C6B62; font-variant-numeric: tabular-nums;">{{ reviewedCount }} of {{ totalCount }} reviewed</span>
+    </div>
+
+    <!-- Column header -->
+    <div style="display: grid; grid-template-columns: 100px 1fr auto; gap: 20px; padding: 0 24px 8px; align-items: end;">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6B62; text-align: left;">Confidence</span>
+      <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px;">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6B62;">Our item</span>
+        <span></span>
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6B62;">Competitor listing</span>
+      </div>
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6B62; width: 148px;">Actions</span>
+    </div>
+
+    <!-- Queue -->
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <sc-for list="{{ cards }}" as="card" hint-placeholder-count="4">
+        <div style="border: 1px solid #E2EAE5; border-radius: 12px; background: #FFFFFF; transition: opacity 0.4s ease, transform 0.4s ease; opacity: {{ card.opacity }};">
+
+          <sc-if value="{{ card.isPending }}" hint-placeholder-val="{{ true }}">
+            <div style="display: grid; grid-template-columns: 100px 1fr auto; gap: 20px; align-items: stretch; padding: 14px 24px;">
+
+              <!-- Confidence -->
+              <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-right: 16px; border-right: 1px solid #E2EAE5; text-align: center;">
+                <div style="position: relative; width: 56px; height: 56px; border-radius: 999px; background: {{ card.ringBackground }}; display: flex; align-items: center; justify-content: center;">
+                  <div style="width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+                    <span style="font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em;">{{ card.confidence }}</span>
+                  </div>
+                </div>
+                <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; border-radius: 999px; padding: 3px 10px; background: {{ card.tierBg }}; color: {{ card.tierColor }};">{{ card.tier }}</span>
+              </div>
+
+              <!-- Pair + signals -->
+              <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
+                <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: start;">
+                  <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6B62;">Our item</span>
+                    <span style="font-size: 16px; font-weight: 600; line-height: 1.3;">{{ card.ourName }}</span>
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5C6B62;">
+                      <span>{{ card.ourCategory }}</span>
+                      <span style="color: #E2EAE5;">·</span>
+                      <span style="font-weight: 600; color: #16211B; font-variant-numeric: tabular-nums;">{{ card.ourPrice }}</span>
+                    </div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; align-items: center; align-self: stretch; gap: 6px; padding-top: 2px;">
+                    <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: #5C6B62; background: #EDF5F0; border-radius: 999px; padding: 2px 8px;">VS</span>
+                    <div style="flex: 1; width: 1px; background: #E2EAE5;"></div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5C6B62;">{{ card.competitor }} · {{ card.platform }}</span>
+                    <span style="font-size: 16px; font-weight: 600; line-height: 1.3;">{{ card.theirName }}</span>
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+                      <span style="font-weight: 600; color: #16211B; font-variant-numeric: tabular-nums;">{{ card.theirPrice }}</span>
+                      <span style="font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: 999px; padding: 2px 8px; background: #EDF5F0; color: {{ card.deltaColor }};">{{ card.delta }}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #EDF5F0; border-radius: 8px; padding: 6px 14px;">
+                  <div style="display: flex; align-items: baseline; gap: 6px; flex-shrink: 0;">
+                    <span style="font-size: 12px; color: #5C6B62;">Name similarity</span>
+                    <span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;">{{ card.nameSim }}</span>
+                  </div>
+                  <div style="width: 1px; align-self: stretch; background: #D9E4DD; flex-shrink: 0;"></div>
+                  <div style="display: flex; align-items: baseline; gap: 6px; flex-shrink: 0;">
+                    <span style="font-size: 12px; color: #5C6B62;">Price</span>
+                    <span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{ card.deltaColor }};">{{ card.delta }}</span>
+                  </div>
+                  <div style="width: 1px; align-self: stretch; background: #D9E4DD; flex-shrink: 0;"></div>
+                  <div style="display: flex; align-items: baseline; gap: 6px; min-width: 0;">
+                    <span style="width: 6px; height: 6px; border-radius: 999px; background: {{ card.readColor }}; flex-shrink: 0;"></span>
+                    <span style="font-size: 13px; font-weight: 600; color: {{ card.readColor }}; flex-shrink: 0;">{{ card.readLabel }}</span>
+                    <span style="font-size: 12px; color: #5C6B62; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ card.readDetail }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div style="display: flex; flex-direction: column; gap: 8px; justify-content: center; width: 148px;">
+                <button onClick="{{ card.confirm }}" style="height: 36px; border: none; border-radius: 8px; background: #177245; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;" style-hover="background: #135E39;">Confirm match</button>
+                <button onClick="{{ card.reject }}" style="height: 36px; border: 1.5px solid #C0392B; border-radius: 8px; background: #FFFFFF; color: #C0392B; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;" style-hover="background: #FCF3F1;">Reject</button>
+                <button onClick="{{ card.skip }}" style="height: 32px; border: none; border-radius: 8px; background: transparent; color: #5C6B62; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;" style-hover="background: #EDF5F0;">Skip</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ card.isResolved }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 16px 24px;">
+              <span style="position: relative; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 999px; background: {{ card.statusColor }}; flex-shrink: 0;">
+                <sc-if value="{{ card.statusIsConfirmed }}" hint-placeholder-val="{{ true }}">
+                  <span style="width: 8px; height: 4px; margin-top: 1px; border-left: 2px solid #FFFFFF; border-bottom: 2px solid #FFFFFF; transform: rotate(-45deg);"></span>
+                </sc-if>
+                <sc-if value="{{ card.statusIsRejected }}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; width: 9px; height: 1.8px; background: #FFFFFF; transform: rotate(45deg);"></span>
+                  <span style="position: absolute; width: 9px; height: 1.8px; background: #FFFFFF; transform: rotate(-45deg);"></span>
+                </sc-if>
+              </span>
+              <span style="font-size: 14px; font-weight: 600; color: {{ card.statusColor }};">{{ card.statusLabel }}</span>
+              <span style="font-size: 14px; color: #5C6B62;">{{ card.ourName }} ↔ {{ card.theirName }}</span>
+            </div>
+          </sc-if>
+
+        </div>
+      </sc-for>
+
+      <!-- Empty state -->
+      <sc-if value="{{ queueEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; border: 1px dashed #E2EAE5; border-radius: 12px; padding: 64px 24px; text-align: center;">
+          <div style="width: 44px; height: 44px; border-radius: 999px; background: #EDF5F0; display: flex; align-items: center; justify-content: center; color: #177245; font-size: 18px; font-weight: 700;">✓</div>
+          <span style="font-size: 17px; font-weight: 600;">Queue clear</span>
+          <span style="font-size: 14px; color: #5C6B62;">Next scrape lands tonight.</span>
+        </div>
+      </sc-if>
+    </div>
+
+    <footer style="margin-top: 48px; border-top: 1px solid #E2EAE5; padding-top: 16px;">
+      <p style="margin: 0; font-size: 12px; color: #5C6B62;">Concept demo inspired by the restaurant pricing-intelligence space. Not affiliated with or endorsed by any company. All data is fictional.</p>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sortLowFirst&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Queue&quot;}}">
+class Component extends DCLogic {
+  state = { data: null, statuses: {}, removed: {}, skipped: {}, sortOverride: null };
+
+  componentDidMount() {
+    fetch('data/mock.json').then(r => r.json()).then(data => this.setState({ data }));
+  }
+
+  act(id, status) {
+    this.setState(s => ({ statuses: { ...s.statuses, [id]: status } }));
+    setTimeout(() => {
+      this.setState(s => ({ removed: { ...s.removed, [id]: true } }));
+    }, 1400);
+  }
+
+  renderVals() {
+    const d = this.state.data;
+    const sortLow = this.state.sortOverride ?? (this.props.sortLowFirst ?? true);
+    const toggleSort = () => this.setState({ sortOverride: !sortLow });
+    if (!d) return { cards: [], pendingCount: '—', confirmedCount: 0, rejectedCount: 0, reviewedCount: 0, totalCount: '—', queueEmpty: false, sortLabel: sortLow ? 'lowest first' : 'highest first', lastScrape: '', toggleSort };
+
+    const money = v => '$' + v.toFixed(2);
+    const platform = p => p === 'doordash' ? 'DoorDash' : p === 'uber_eats' ? 'Uber Eats' : p;
+    const tierColors = {
+      EXACT: { color: '#177245', bg: '#E3EFE8' },
+      FUZZY: { color: '#B7791F', bg: '#F7EEDD' },
+      LOW: { color: '#C0392B', bg: '#F8E9E6' }
+    };
+
+    const inferTheirCategory = (rawName, ourCategory, catOk) => {
+      if (catOk) return ourCategory;
+      const n = rawName.toLowerCase();
+      if (n.includes('quesadilla')) return 'Appetizers';
+      if (n.includes('burrito')) return 'Burritos';
+      if (n.includes('bowl') || n.includes('plate')) return 'Bowls';
+      if (n.includes('taco')) return 'Tacos';
+      if (n.includes('sopa') || n.includes('soup')) return 'Sides & Soups';
+      if (n.includes('chips') || n.includes('queso') || n.includes('guac')) return 'Sides & Soups';
+      if (n.includes('agua') || n.includes('horchata') || n.includes('fresca')) return 'Drinks';
+      return 'Other';
+    };
+    const items = Object.fromEntries(d.menu_items.map(m => [m.id, m]));
+    const listings = Object.fromEntries(d.scraped_listings.map(l => [l.id, l]));
+    const comps = Object.fromEntries(d.competitors.map(c => [c.id, c]));
+
+    const statuses = this.state.statuses;
+    const removed = this.state.removed;
+    const skipped = this.state.skipped;
+
+    let queue = d.match_queue.filter(m => !removed[m.id]);
+    queue.sort((a, b) => {
+      const sa = skipped[a.id] ? 1 : 0, sb = skipped[b.id] ? 1 : 0;
+      if (sa !== sb) return sa - sb;
+      return sortLow ? a.confidence - b.confidence : b.confidence - a.confidence;
+    });
+
+    const cards = queue.map(m => {
+      const our = items[m.our_item_id];
+      const listing = listings[m.listing_id];
+      const comp = comps[listing.competitor_id];
+      const t = tierColors[m.tier];
+      const dp = m.signals.price_delta_pct;
+      const status = statuses[m.id];
+      const catOk = m.signals.category_match;
+      const nameSim = m.signals.name_similarity;
+      const theirCategory = inferTheirCategory(listing.raw_name, our.category, catOk);
+
+      let readLabel, readColor, readDetail;
+      if (nameSim < 0.5) {
+        readLabel = 'Low name match'; readColor = '#B7791F';
+        readDetail = 'needs a manual read';
+      } else if (Math.abs(dp) > 15) {
+        readLabel = 'Price is an outlier'; readColor = '#B7791F';
+        readDetail = 'wider gap than usual';
+      } else if (!catOk) {
+        readLabel = 'Category differs'; readColor = '#5C6B62';
+        readDetail = 'listed as ' + theirCategory;
+      } else {
+        readLabel = 'Signals align'; readColor = '#177245';
+        readDetail = 'name, price, category all line up';
+      }
+
+      return {
+        id: m.id,
+        isPending: !status,
+        isResolved: !!status,
+        opacity: status ? 0.75 : 1,
+        confidence: Math.round(m.confidence * 100),
+        ringBackground: 'conic-gradient(' + t.color + ' ' + (m.confidence * 360) + 'deg, #E2EAE5 ' + (m.confidence * 360) + 'deg 360deg)',
+        tier: m.tier === 'EXACT' ? 'HIGH' : m.tier, tierColor: t.color, tierBg: t.bg,
+        ourName: our.name, ourCategory: our.category, ourPrice: money(our.prices.in_store),
+        theirName: listing.raw_name,
+        competitor: comp.name, platform: platform(listing.platform),
+        theirPrice: money(listing.price),
+        delta: (dp > 0 ? '+' : dp < 0 ? '−' : '') + Math.abs(dp).toFixed(1) + '%',
+        deltaColor: dp >= 0 ? '#177245' : '#C0392B',
+        nameSim: m.signals.name_similarity.toFixed(2),
+        readLabel, readColor, readDetail,
+        statusLabel: status === 'confirmed' ? 'Match confirmed' : 'Match rejected',
+        statusIsConfirmed: status === 'confirmed',
+        statusIsRejected: status === 'rejected',
+        statusColor: status === 'confirmed' ? '#177245' : '#C0392B',
+        confirm: () => this.act(m.id, 'confirmed'),
+        reject: () => this.act(m.id, 'rejected'),
+        skip: () => this.setState(s => ({ skipped: { ...s.skipped, [m.id]: true } }))
+      };
+    });
+
+    const all = d.match_queue;
+    const confirmedCount = all.filter(m => statuses[m.id] === 'confirmed').length;
+    const rejectedCount = all.filter(m => statuses[m.id] === 'rejected').length;
+    const pendingCount = all.length - confirmedCount - rejectedCount;
+
+    const asOf = new Date(d.meta.as_of + 'T12:00:00');
+    const lastScrape = asOf.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+    return {
+      cards,
+      pendingCount, confirmedCount, rejectedCount,
+      reviewedCount: confirmedCount + rejectedCount,
+      totalCount: all.length,
+      queueEmpty: cards.length === 0,
+      sortLabel: sortLow ? 'lowest first' : 'highest first',
+      lastScrape,
+      toggleSort
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -30,10 +30,10 @@ data/mock.json          → the only source of truth
 ```
 
 ## Design tokens
-Aesthetic direction: **Forkast-adjacent** — light, green-on-white, data-chip-heavy, calm. These are the working defaults; the Claude Design mockup phase may refine values, and refined values then replace these. Never invert to dark mode, never introduce a second brand color.
+Aesthetic direction: **Forkast-adjacent** — light, green-on-warm-white, data-chip-heavy, calm, with one deliberate instrument-like signature element (the confidence meter). Refined during the Screen A redesign pass; these values are now canonical. Never invert to dark mode, never introduce a second brand color.
 
 - Colors:
-  - `surface` #FFFFFF — page and card background
+  - `surface` #FAFAF7 — page and card background. A barely-warm off-white (not stark #FFFFFF, not a cream/beige) — reads as considered paper rather than default software white.
   - `tint` #EDF5F0 — soft mint panel for grouped/secondary content (justification blocks, queue filters)
   - `brand` #177245 — deep green; primary actions, confirmed/approved states, positive deltas. The ONLY brand color. (Deliberately not their exact green — same family, different value.)
   - `ink` #16211B — primary text, near-black with a green undertone
@@ -41,7 +41,7 @@ Aesthetic direction: **Forkast-adjacent** — light, green-on-white, data-chip-h
   - `negative` #C0392B — rejections, negative deltas, high risk
   - `warn` #B7791F — medium risk, ambiguous-confidence accents (use sparingly)
   - `line` #E2EAE5 — hairline borders and dividers
-- Type: one modern grotesque sans for everything (Inter or Geist via next/font). Hierarchy comes from weight and size, not typeface changes. Tabular numerals (`font-variant-numeric: tabular-nums`) on ALL prices, percentages, and counts — data columns must align.
+- Type: Inter for everything — body, labels, prices, headings. Hierarchy comes from weight and size, not typeface changes. Tabular numerals (`font-variant-numeric: tabular-nums`) on ALL prices, percentages, and counts — data columns must align. One exception: **IBM Plex Mono** (`font-mono`, via `--font-plex-mono`) is used exclusively for the confidence-score digit inside the confidence meter — the app's single signature element, deliberately set apart to read like an instrument readout rather than a UI stat. Do not use it anywhere else; introducing a second full display typeface was considered and rejected in favor of this one focused move (see design_handoff notes).
 - Radius: 12px cards, 999px pills/badges/chips
 - Spacing: 4px base scale; whitespace is generous — when in doubt, add space rather than a divider
 - Signature motifs (from the brand family, reinterpreted): small rounded data chips showing value + delta (e.g., "$13.50 → $15.95 · +18%"), pill status badges, mint-tinted justification panels
@@ -68,3 +68,4 @@ Aesthetic direction: **Forkast-adjacent** — light, green-on-white, data-chip-h
 - `mock.json > match_queue` entries with a `note` field are deliberate design test-cases (traps, cross-language matches, ambiguous pairs). Never render the `note` text in the UI — it's authoring commentary, not product copy.
 - `rec-003` (guacamole channel fix) is the flagship story: DoorDash price is below in-store. The dashboard should make this kind of anomaly impossible to miss.
 - `rec-007` is a "hold" recommendation — the UI needs a visual treatment for "the engine recommends doing nothing," which won't look like the others.
+@AGENTS.md

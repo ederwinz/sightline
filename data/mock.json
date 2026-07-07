@@ -1,0 +1,866 @@
+{
+  "meta": {
+    "demo": "Sightline — pricing intelligence concept demo",
+    "disclaimer": "All data is fictional.",
+    "currency": "USD",
+    "as_of": "2026-07-06"
+  },
+  "chain": {
+    "name": "Verde Bowl",
+    "concept": "Fast-casual bowls & burritos",
+    "market": "Philadelphia, PA",
+    "locations": [
+      {
+        "id": "loc-01",
+        "name": "Rittenhouse",
+        "delivery_mix_pct": 22
+      },
+      {
+        "id": "loc-02",
+        "name": "University City",
+        "delivery_mix_pct": 41
+      },
+      {
+        "id": "loc-03",
+        "name": "Fishtown",
+        "delivery_mix_pct": 28
+      },
+      {
+        "id": "loc-04",
+        "name": "Old City",
+        "delivery_mix_pct": 19
+      },
+      {
+        "id": "loc-05",
+        "name": "Center City East",
+        "delivery_mix_pct": 33
+      },
+      {
+        "id": "loc-06",
+        "name": "Manayunk",
+        "delivery_mix_pct": 25
+      },
+      {
+        "id": "loc-07",
+        "name": "King of Prussia",
+        "delivery_mix_pct": 15
+      },
+      {
+        "id": "loc-08",
+        "name": "Ardmore",
+        "delivery_mix_pct": 17
+      },
+      {
+        "id": "loc-09",
+        "name": "Northern Liberties",
+        "delivery_mix_pct": 30
+      },
+      {
+        "id": "loc-10",
+        "name": "Passyunk",
+        "delivery_mix_pct": 24
+      }
+    ]
+  },
+  "menu_items": [
+    {
+      "id": "vb-001",
+      "name": "Chicken Burrito Bowl",
+      "category": "Bowls",
+      "food_cost": 3.4,
+      "prices": {
+        "in_store": 11.5,
+        "doordash": 13.25,
+        "uber_eats": 13.25
+      },
+      "units_90d": 41200,
+      "trend_90d_pct": 3.1,
+      "elasticity": "low"
+    },
+    {
+      "id": "vb-002",
+      "name": "Carne Asada Bowl",
+      "category": "Bowls",
+      "food_cost": 4.9,
+      "prices": {
+        "in_store": 13.5,
+        "doordash": 15.5,
+        "uber_eats": 15.5
+      },
+      "units_90d": 22400,
+      "trend_90d_pct": -1.8,
+      "elasticity": "medium"
+    },
+    {
+      "id": "vb-003",
+      "name": "Sofritas Bowl (Vegan)",
+      "category": "Bowls",
+      "food_cost": 2.8,
+      "prices": {
+        "in_store": 10.95,
+        "doordash": 12.75,
+        "uber_eats": 12.75
+      },
+      "units_90d": 9800,
+      "trend_90d_pct": 6.4,
+      "elasticity": "high"
+    },
+    {
+      "id": "vb-004",
+      "name": "Shrimp Diablo Bowl",
+      "category": "Bowls",
+      "food_cost": 5.6,
+      "prices": {
+        "in_store": 14.75,
+        "doordash": 16.95,
+        "uber_eats": 16.95
+      },
+      "units_90d": 7600,
+      "trend_90d_pct": 0.9,
+      "elasticity": "medium"
+    },
+    {
+      "id": "vb-005",
+      "name": "Classic Chicken Burrito",
+      "category": "Burritos",
+      "food_cost": 3.6,
+      "prices": {
+        "in_store": 11.95,
+        "doordash": 13.75,
+        "uber_eats": 13.75
+      },
+      "units_90d": 30100,
+      "trend_90d_pct": 1.2,
+      "elasticity": "low"
+    },
+    {
+      "id": "vb-006",
+      "name": "Barbacoa Burrito",
+      "category": "Burritos",
+      "food_cost": 4.7,
+      "prices": {
+        "in_store": 13.25,
+        "doordash": 15.25,
+        "uber_eats": 15.25
+      },
+      "units_90d": 14900,
+      "trend_90d_pct": -0.6,
+      "elasticity": "medium"
+    },
+    {
+      "id": "vb-007",
+      "name": "Street Corn Tacos (3)",
+      "category": "Tacos",
+      "food_cost": 3.1,
+      "prices": {
+        "in_store": 10.5,
+        "doordash": 12.25,
+        "uber_eats": 12.25
+      },
+      "units_90d": 11800,
+      "trend_90d_pct": 8.9,
+      "elasticity": "high"
+    },
+    {
+      "id": "vb-008",
+      "name": "Chicken Tortilla Soup",
+      "category": "Sides & Soups",
+      "food_cost": 1.9,
+      "prices": {
+        "in_store": 6.5,
+        "doordash": 7.5,
+        "uber_eats": 7.5
+      },
+      "units_90d": 5200,
+      "trend_90d_pct": -4.2,
+      "elasticity": "high"
+    },
+    {
+      "id": "vb-009",
+      "name": "Guacamole (Side, 4oz)",
+      "category": "Sides & Soups",
+      "food_cost": 1.1,
+      "prices": {
+        "in_store": 3.25,
+        "doordash": 2.95,
+        "uber_eats": 3.75
+      },
+      "units_90d": 26700,
+      "trend_90d_pct": 2.4,
+      "elasticity": "low",
+      "note": "DELIBERATE DATA STORY: DoorDash price is BELOW in-store — a channel-integrity leak the recommendations surface (rec-003)."
+    },
+    {
+      "id": "vb-010",
+      "name": "Chips & Queso",
+      "category": "Sides & Soups",
+      "food_cost": 1.3,
+      "prices": {
+        "in_store": 4.5,
+        "doordash": 5.25,
+        "uber_eats": 5.25
+      },
+      "units_90d": 19300,
+      "trend_90d_pct": 0.3,
+      "elasticity": "medium"
+    },
+    {
+      "id": "vb-011",
+      "name": "Watermelon Agua Fresca",
+      "category": "Drinks",
+      "food_cost": 0.7,
+      "prices": {
+        "in_store": 3.95,
+        "doordash": 4.5,
+        "uber_eats": 4.5
+      },
+      "units_90d": 15600,
+      "trend_90d_pct": 12.7,
+      "elasticity": "medium"
+    },
+    {
+      "id": "vb-012",
+      "name": "Horchata",
+      "category": "Drinks",
+      "food_cost": 0.8,
+      "prices": {
+        "in_store": 3.95,
+        "doordash": 4.5,
+        "uber_eats": 4.5
+      },
+      "units_90d": 8900,
+      "trend_90d_pct": -2.1,
+      "elasticity": "medium"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "cmp-01",
+      "name": "Loco Verde Cantina",
+      "type": "Fast-casual Mexican",
+      "near_locations": [
+        "loc-01",
+        "loc-05"
+      ]
+    },
+    {
+      "id": "cmp-02",
+      "name": "Bowl'd Philly",
+      "type": "Build-your-own bowls",
+      "near_locations": [
+        "loc-02",
+        "loc-09"
+      ]
+    },
+    {
+      "id": "cmp-03",
+      "name": "Taqueria del Rio",
+      "type": "Taqueria",
+      "near_locations": [
+        "loc-03",
+        "loc-09",
+        "loc-10"
+      ]
+    },
+    {
+      "id": "cmp-04",
+      "name": "Fresh Fuego",
+      "type": "Fast-casual Mexican",
+      "near_locations": [
+        "loc-04",
+        "loc-05"
+      ]
+    },
+    {
+      "id": "cmp-05",
+      "name": "Mission Burrito Co.",
+      "type": "Burrito chain",
+      "near_locations": [
+        "loc-06",
+        "loc-07",
+        "loc-08"
+      ]
+    },
+    {
+      "id": "cmp-06",
+      "name": "Verde y Sol",
+      "type": "Health-forward Mexican",
+      "near_locations": [
+        "loc-01",
+        "loc-02"
+      ]
+    }
+  ],
+  "scraped_listings": [
+    {
+      "id": "sl-101",
+      "competitor_id": "cmp-01",
+      "raw_name": "Grilled Chix Bowl w/ Cilantro Rice",
+      "price": 12.75,
+      "platform": "doordash",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-102",
+      "competitor_id": "cmp-01",
+      "raw_name": "Steak Bowl (Carne Asada)",
+      "price": 15.95,
+      "platform": "doordash",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-103",
+      "competitor_id": "cmp-01",
+      "raw_name": "Side of Guac 4 oz",
+      "price": 3.5,
+      "platform": "doordash",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-104",
+      "competitor_id": "cmp-02",
+      "raw_name": "Pollo Power Bowl",
+      "price": 13.5,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-105",
+      "competitor_id": "cmp-02",
+      "raw_name": "Vegan Tofu Sofrito Bowl",
+      "price": 12.95,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-106",
+      "competitor_id": "cmp-02",
+      "raw_name": "Watermelon Fresca 16oz",
+      "price": 4.95,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-107",
+      "competitor_id": "cmp-03",
+      "raw_name": "3x Elote Street Tacos",
+      "price": 11.5,
+      "platform": "doordash",
+      "scraped_at": "2026-07-04"
+    },
+    {
+      "id": "sl-108",
+      "competitor_id": "cmp-03",
+      "raw_name": "Sopa de Tortilla con Pollo",
+      "price": 8.25,
+      "platform": "doordash",
+      "scraped_at": "2026-07-04"
+    },
+    {
+      "id": "sl-109",
+      "competitor_id": "cmp-03",
+      "raw_name": "Chicken Quesadilla Grande",
+      "price": 12.5,
+      "platform": "doordash",
+      "scraped_at": "2026-07-04"
+    },
+    {
+      "id": "sl-110",
+      "competitor_id": "cmp-04",
+      "raw_name": "Burrito Bowl — Chicken",
+      "price": 13.95,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-111",
+      "competitor_id": "cmp-04",
+      "raw_name": "Chips + Queso Blanco",
+      "price": 5.75,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-112",
+      "competitor_id": "cmp-04",
+      "raw_name": "Diablo Shrimp Rice Plate",
+      "price": 17.5,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-113",
+      "competitor_id": "cmp-05",
+      "raw_name": "The Classic (Chicken) Burrito",
+      "price": 13.95,
+      "platform": "doordash",
+      "scraped_at": "2026-07-03"
+    },
+    {
+      "id": "sl-114",
+      "competitor_id": "cmp-05",
+      "raw_name": "Slow Braised Beef Burrito",
+      "price": 15.75,
+      "platform": "doordash",
+      "scraped_at": "2026-07-03"
+    },
+    {
+      "id": "sl-115",
+      "competitor_id": "cmp-05",
+      "raw_name": "Horchata Grande",
+      "price": 4.75,
+      "platform": "doordash",
+      "scraped_at": "2026-07-03"
+    },
+    {
+      "id": "sl-116",
+      "competitor_id": "cmp-06",
+      "raw_name": "Chicken Bowl",
+      "price": 14.25,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-117",
+      "competitor_id": "cmp-06",
+      "raw_name": "Plant-Based Bowl (Soy Chorizo)",
+      "price": 13.25,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    },
+    {
+      "id": "sl-118",
+      "competitor_id": "cmp-06",
+      "raw_name": "Fresh Pressed Agua — Sandía",
+      "price": 5.25,
+      "platform": "uber_eats",
+      "scraped_at": "2026-07-05"
+    }
+  ],
+  "match_queue": [
+    {
+      "id": "mq-01",
+      "our_item_id": "vb-001",
+      "listing_id": "sl-101",
+      "confidence": 0.91,
+      "tier": "FUZZY",
+      "signals": {
+        "name_similarity": 0.72,
+        "price_delta_pct": -3.8,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-02",
+      "our_item_id": "vb-002",
+      "listing_id": "sl-102",
+      "confidence": 0.95,
+      "tier": "EXACT",
+      "signals": {
+        "name_similarity": 0.88,
+        "price_delta_pct": 2.9,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-03",
+      "our_item_id": "vb-009",
+      "listing_id": "sl-103",
+      "confidence": 0.89,
+      "tier": "FUZZY",
+      "signals": {
+        "name_similarity": 0.66,
+        "price_delta_pct": 18.6,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-04",
+      "our_item_id": "vb-001",
+      "listing_id": "sl-104",
+      "confidence": 0.74,
+      "tier": "FUZZY",
+      "signals": {
+        "name_similarity": 0.51,
+        "price_delta_pct": 1.9,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-05",
+      "our_item_id": "vb-003",
+      "listing_id": "sl-105",
+      "confidence": 0.82,
+      "tier": "FUZZY",
+      "signals": {
+        "name_similarity": 0.58,
+        "price_delta_pct": 1.6,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-06",
+      "our_item_id": "vb-011",
+      "listing_id": "sl-106",
+      "confidence": 0.87,
+      "tier": "FUZZY",
+      "signals": {
+        "name_similarity": 0.69,
+        "price_delta_pct": 10.0,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-07",
+      "our_item_id": "vb-007",
+      "listing_id": "sl-107",
+      "confidence": 0.78,
+      "tier": "FUZZY",
+      "signals": {
+        "name_similarity": 0.55,
+        "price_delta_pct": -6.1,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-08",
+      "our_item_id": "vb-008",
+      "listing_id": "sl-108",
+      "confidence": 0.63,
+      "tier": "LOW",
+      "signals": {
+        "name_similarity": 0.34,
+        "price_delta_pct": 10.0,
+        "category_match": true
+      },
+      "status": "pending",
+      "note": "Spanish-language listing name — tests whether the reviewer can judge cross-language matches. Correct answer: confirm."
+    },
+    {
+      "id": "mq-09",
+      "our_item_id": "vb-005",
+      "listing_id": "sl-109",
+      "confidence": 0.41,
+      "tier": "LOW",
+      "signals": {
+        "name_similarity": 0.44,
+        "price_delta_pct": -9.1,
+        "category_match": false
+      },
+      "status": "pending",
+      "note": "TRAP: quesadilla is not a burrito. Correct answer: reject. Shows why the queue exists."
+    },
+    {
+      "id": "mq-10",
+      "our_item_id": "vb-001",
+      "listing_id": "sl-110",
+      "confidence": 0.93,
+      "tier": "EXACT",
+      "signals": {
+        "name_similarity": 0.84,
+        "price_delta_pct": 5.3,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-11",
+      "our_item_id": "vb-010",
+      "listing_id": "sl-111",
+      "confidence": 0.9,
+      "tier": "FUZZY",
+      "signals": {
+        "name_similarity": 0.7,
+        "price_delta_pct": 9.5,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-12",
+      "our_item_id": "vb-004",
+      "listing_id": "sl-112",
+      "confidence": 0.68,
+      "tier": "LOW",
+      "signals": {
+        "name_similarity": 0.47,
+        "price_delta_pct": 3.2,
+        "category_match": true
+      },
+      "status": "pending",
+      "note": "Rice plate vs bowl — genuinely ambiguous. Either answer is defensible; the card should make the ambiguity visible."
+    },
+    {
+      "id": "mq-13",
+      "our_item_id": "vb-005",
+      "listing_id": "sl-113",
+      "confidence": 0.94,
+      "tier": "EXACT",
+      "signals": {
+        "name_similarity": 0.86,
+        "price_delta_pct": 1.5,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-14",
+      "our_item_id": "vb-006",
+      "listing_id": "sl-114",
+      "confidence": 0.59,
+      "tier": "LOW",
+      "signals": {
+        "name_similarity": 0.31,
+        "price_delta_pct": 3.3,
+        "category_match": true
+      },
+      "status": "pending",
+      "note": "Barbacoa IS slow-braised beef — tests domain knowledge vs pure string similarity. Correct answer: confirm."
+    },
+    {
+      "id": "mq-15",
+      "our_item_id": "vb-012",
+      "listing_id": "sl-115",
+      "confidence": 0.92,
+      "tier": "EXACT",
+      "signals": {
+        "name_similarity": 0.81,
+        "price_delta_pct": 5.6,
+        "category_match": true
+      },
+      "status": "pending"
+    },
+    {
+      "id": "mq-16",
+      "our_item_id": "vb-001",
+      "listing_id": "sl-116",
+      "confidence": 0.71,
+      "tier": "FUZZY",
+      "signals": {
+        "name_similarity": 0.62,
+        "price_delta_pct": 7.5,
+        "category_match": true
+      },
+      "status": "pending",
+      "note": "'Chicken Bowl' is generic — could be their equivalent item or a different build. Ambiguous on purpose."
+    },
+    {
+      "id": "mq-17",
+      "our_item_id": "vb-003",
+      "listing_id": "sl-117",
+      "confidence": 0.52,
+      "tier": "LOW",
+      "signals": {
+        "name_similarity": 0.29,
+        "price_delta_pct": 3.9,
+        "category_match": true
+      },
+      "status": "pending",
+      "note": "Soy chorizo vs sofritas — related but different proteins. Defensible either way."
+    },
+    {
+      "id": "mq-18",
+      "our_item_id": "vb-011",
+      "listing_id": "sl-118",
+      "confidence": 0.57,
+      "tier": "LOW",
+      "signals": {
+        "name_similarity": 0.22,
+        "price_delta_pct": 32.9,
+        "category_match": true
+      },
+      "status": "pending",
+      "note": "Sandía = watermelon. Cross-language again, plus a big price gap. Correct answer: confirm the match; the price gap is signal, not noise."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "rec-001",
+      "type": "price_increase",
+      "item_id": "vb-001",
+      "channel": "in_store",
+      "location_ids": [
+        "loc-01",
+        "loc-04",
+        "loc-05",
+        "loc-07"
+      ],
+      "current_price": 11.5,
+      "proposed_price": 12.0,
+      "justification": {
+        "summary": "Priced 11% below the median of 4 matched competitors in these trade areas; demand is inelastic and trending up.",
+        "competitor_median": 13.5,
+        "our_price_vs_market": "P18 (18th percentile — near the bottom of the market)",
+        "units_trend_90d_pct": 3.1,
+        "elasticity": "low",
+        "est_monthly_margin_impact_usd": 4980,
+        "risk": "low"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec-002",
+      "type": "price_decrease",
+      "item_id": "vb-008",
+      "channel": "all",
+      "location_ids": [
+        "loc-02",
+        "loc-03",
+        "loc-09",
+        "loc-10"
+      ],
+      "current_price": 6.5,
+      "proposed_price": 5.95,
+      "justification": {
+        "summary": "Units down 4.2% over 90 days on a high-elasticity item; a visible sub-$6 price point should recover attach volume.",
+        "competitor_median": 8.25,
+        "our_price_vs_market": "P35",
+        "units_trend_90d_pct": -4.2,
+        "elasticity": "high",
+        "est_monthly_margin_impact_usd": 640,
+        "risk": "medium"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec-003",
+      "type": "channel_fix",
+      "item_id": "vb-009",
+      "channel": "doordash",
+      "location_ids": [
+        "all"
+      ],
+      "current_price": 2.95,
+      "proposed_price": 3.75,
+      "justification": {
+        "summary": "Channel-integrity leak: DoorDash price ($2.95) is below in-store ($3.25) and Uber Eats ($3.75) despite platform fees. 26,700 units/90d makes this the largest single leak found.",
+        "competitor_median": 3.5,
+        "our_price_vs_market": "P12 on DoorDash",
+        "units_trend_90d_pct": 2.4,
+        "elasticity": "low",
+        "est_monthly_margin_impact_usd": 2340,
+        "risk": "low"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec-004",
+      "type": "price_increase",
+      "item_id": "vb-011",
+      "channel": "all",
+      "location_ids": [
+        "loc-01",
+        "loc-02",
+        "loc-06"
+      ],
+      "current_price": 3.95,
+      "proposed_price": 4.25,
+      "justification": {
+        "summary": "Fastest-growing item on the menu (+12.7%/90d) and priced 20%+ below both matched competitor frescas.",
+        "competitor_median": 5.1,
+        "our_price_vs_market": "P9",
+        "units_trend_90d_pct": 12.7,
+        "elasticity": "medium",
+        "est_monthly_margin_impact_usd": 1410,
+        "risk": "low"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec-005",
+      "type": "kill_promo",
+      "item_id": "vb-010",
+      "channel": "uber_eats",
+      "location_ids": [
+        "loc-02",
+        "loc-05",
+        "loc-09"
+      ],
+      "current_price": 5.25,
+      "proposed_price": 5.25,
+      "justification": {
+        "summary": "The 'Free Queso Friday' promo is margin-negative: 82% of redemptions came from orders that historically included queso at full price (cannibalization, not incremental traffic).",
+        "competitor_median": 5.75,
+        "our_price_vs_market": "P41",
+        "units_trend_90d_pct": 0.3,
+        "elasticity": "medium",
+        "est_monthly_margin_impact_usd": 890,
+        "risk": "medium"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec-006",
+      "type": "price_increase",
+      "item_id": "vb-004",
+      "channel": "in_store",
+      "location_ids": [
+        "loc-04",
+        "loc-05"
+      ],
+      "current_price": 14.75,
+      "proposed_price": 15.25,
+      "justification": {
+        "summary": "Nearest matched competitor plate is $17.50; premium seafood item with stable demand can close part of the gap.",
+        "competitor_median": 17.5,
+        "our_price_vs_market": "P22",
+        "units_trend_90d_pct": 0.9,
+        "elasticity": "medium",
+        "est_monthly_margin_impact_usd": 760,
+        "risk": "medium"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec-007",
+      "type": "hold",
+      "item_id": "vb-002",
+      "channel": "all",
+      "location_ids": [
+        "all"
+      ],
+      "current_price": 13.5,
+      "proposed_price": 13.5,
+      "justification": {
+        "summary": "Units trending down 1.8% and priced at market median already — recommend holding and re-evaluating in 30 days. Included so the dashboard shows the engine also knows when NOT to act.",
+        "competitor_median": 15.85,
+        "our_price_vs_market": "P48",
+        "units_trend_90d_pct": -1.8,
+        "elasticity": "medium",
+        "est_monthly_margin_impact_usd": 0,
+        "risk": "low"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "rec-008",
+      "type": "price_increase",
+      "item_id": "vb-007",
+      "channel": "doordash",
+      "location_ids": [
+        "loc-03",
+        "loc-09",
+        "loc-10"
+      ],
+      "current_price": 12.25,
+      "proposed_price": 12.75,
+      "justification": {
+        "summary": "Trending +8.9%/90d near Taqueria del Rio locations where the matched competitor taco set sells for $11.50 — but our format includes elote topping; modest premium is defensible.",
+        "competitor_median": 11.5,
+        "our_price_vs_market": "P58",
+        "units_trend_90d_pct": 8.9,
+        "elasticity": "high",
+        "est_monthly_margin_impact_usd": 520,
+        "risk": "high"
+      },
+      "status": "pending"
+    }
+  ]
+}

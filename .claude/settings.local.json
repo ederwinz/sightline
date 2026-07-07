@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find app *)",
+      "Bash(ls data *)",
+      "Bash(./node_modules/.bin/next --version)",
+      "Bash(python3 -c \"import json;d=json.load\\(open\\('mock.json'\\)\\);print\\(list\\(d.keys\\(\\)\\)\\);[print\\(k, '->', \\(list\\(d[k][0].keys\\(\\)\\) if isinstance\\(d[k],list\\) and d[k] else d[k]\\)\\) for k in d]\")",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

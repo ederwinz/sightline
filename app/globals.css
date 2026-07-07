@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+  Sightline design tokens — Forkast-adjacent: light, green-on-warm-white, calm.
+  Never invert to dark mode; brand green is the only brand color.
+*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: #fafaf7;
+  --color-tint: #edf5f0;
+  --color-tint-strong: #e3efe8;
+  --color-brand: #177245;
+  --color-brand-hover: #135e39;
+  --color-ink: #16211b;
+  --color-muted: #5c6b62;
+  --color-negative: #c0392b;
+  --color-negative-tint: #f8e9e6;
+  --color-warn: #b7791f;
+  --color-warn-tint: #f7eedd;
+  --color-line: #e2eae5;
+  --color-divider: #d9e4dd;
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --radius-control: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Tabular numerals on all data — prices, percentages, counts must align. */
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
