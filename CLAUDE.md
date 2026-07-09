@@ -1,9 +1,23 @@
-# CLAUDE.md — Sightline (pricing intelligence concept demo)
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 Read PROJECT_BRIEF.md before doing anything. This file is the contract for all code in this repo.
 
 ## What this is
-A two-screen portfolio demo: (A) a competitor match review queue, (B) a price recommendation dashboard. Fictional chain "Verde Bowl." All data comes from `data/mock.json`. This is a design showcase — visual quality and interaction states matter more than feature count.
+A two-screen portfolio demo: (A) a competitor match review queue, (B) a price recommendation dashboard. Fictional chain "Verde Bowl." All data comes from `data/mock.json`. This is a design showcase — visual quality and interaction states matter more than feature count. Built as a portfolio piece for a Forkast Frontend & Product Design Internship application; not affiliated with Forkast.
+
+**Current state:** Screen A (Match Review Queue, `app/review/page.tsx`) is built. Screen B (Recommendations Dashboard) is not — see Guardrails in PROJECT_BRIEF.md §5 ("if it sprawls: cut Screen B, ship Screen A polished").
+
+## Commands
+```bash
+npm run dev                          # dev server (Turbopack) at localhost:3000
+npm run build                        # production build — run before any deploy
+npm run start                        # serve the production build locally
+npm run lint                         # eslint
+./node_modules/.bin/tsc --noEmit     # type check — run before declaring anything done
+```
+There is no test suite in this repo.
 
 ## Hard constraints
 - **No backend, no database, no API routes.** All data is imported from `data/mock.json` and held in client state. Approve/confirm/reject actions mutate local state only (optimistic UI); nothing persists across reload, and that's fine.
@@ -12,21 +26,29 @@ A two-screen portfolio demo: (A) a competitor match review queue, (B) a price re
 - **No real brand names or logos anywhere.** The disclaimer from PROJECT_BRIEF.md §4 Phase 3 must appear in the footer.
 
 ## Stack
-- Next.js (App Router) + TypeScript, strict mode
-- Tailwind CSS. shadcn/ui allowed for primitives (button, badge, dialog) — restyle with our tokens, never ship default shadcn gray
+- Next.js 16 (App Router) + TypeScript, strict mode; React 19
+- Tailwind CSS v4 — CSS-first config via `@theme inline` in `app/globals.css` (no `tailwind.config.*` file). shadcn/ui allowed for primitives (button, badge, dialog) — restyle with our tokens, never ship default shadcn gray. Not currently installed; the app is hand-built Tailwind + inline styles for dynamic per-tier colors.
 - No other component libraries. No chart library unless a chart is explicitly requested — the price-context visualization should be custom (it's the signature element)
-- Type check with `./node_modules/.bin/tsc --noEmit` before declaring anything done
 
-## File structure
+## Architecture
+
+**Data flow is one-directional and typed end to end:** `data/mock.json` → `types/index.ts` (interfaces mirroring the JSON shape exactly) → `lib/data.ts` (the only module allowed to import mock.json directly) → components. Components never import `@/data/mock.json` themselves — they call typed accessors (`getMenuItem`, `getListing`, `getCompetitor`) and formatters (`formatMoney`, `formatDelta`, `formatShortDate`) from `lib/data.ts`.
+
+`lib/data.ts` also owns derived business logic that would otherwise leak into components — most notably `computeMatchRead()`, which synthesizes three raw signals (name similarity, price delta, category match) into a single human-guidance "read" (`align` / `category` / `price` / `name`) per the precedence rules in `design_handoff_match_review_signals/README.md`. If similar derived-view logic is needed for Screen B, follow this same pattern rather than computing it inline in a component.
+
+**Screen A composition** (`app/review/page.tsx` → `ReviewQueue` → `MatchCard` → `ConfidenceMeter` / `SignalsBar` / `DeltaChip` / `Price`): `ReviewQueue` owns all local state (per-entry status, skip list, sort direction) and passes callbacks down; `MatchCard` is presentational and renders either the full pending layout or a collapsed resolved row depending on status. Confidence and price rendering are centralized in `ConfidenceMeter` and `Price` specifically so every card is visually identical — don't reimplement either inline.
+
+File structure:
 ```
 app/
-  page.tsx              → redirects or tabs to the two screens
+  page.tsx              → redirects to /review
   review/page.tsx       → Screen A: Match Review Queue
-  recommendations/page.tsx → Screen B: Recommendations Dashboard
-components/             → shared UI (badges, cards, price displays)
-lib/data.ts             → typed loaders/selectors over data/mock.json
+  (recommendations/page.tsx → Screen B, not yet built)
+components/             → MatchCard, ConfidenceMeter, SignalsBar, DeltaChip, Price, ReviewQueue, Footer
+lib/data.ts             → typed loaders/selectors/derived-view logic over data/mock.json — the only file that imports it directly
 types/index.ts          → types mirroring mock.json shapes exactly
 data/mock.json          → the only source of truth
+design_handoff_match_review_signals/ → design-to-dev handoff spec + HTML prototype for the signals-bar "read" chip (already implemented; kept for reference/reasoning)
 ```
 
 ## Design tokens
